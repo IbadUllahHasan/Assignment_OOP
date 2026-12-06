@@ -25,7 +25,15 @@ namespace Assignment_OOP
             string tur = cmbHayvanTuru.SelectedItem?.ToString() ?? "Köpek";
             string ad = txtHayvanAdi.Text;
 
-            Hayvan yeniHayvan = tur == "Köpek" ? new Kopek(ad) : new Ordek(ad);
+            Hayvan yeniHayvan;
+            if (tur == "Köpek")
+            {
+                yeniHayvan = new Kopek(ad);
+            }
+            else
+            {
+                yeniHayvan = new Ordek(ad);
+            }
 
             hayvanlar.Add(yeniHayvan);
             lstHayvanlar.Items.Add($"{ad} ({tur})");
